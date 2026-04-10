@@ -1,0 +1,41 @@
+<!DOCT html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Geração de Cães</title>
+  </head>
+  <body>
+    <h1>Gerador de Dogs</h1>
+
+  <!-- Imagem inicial -->
+  <img 
+    id="dogImg" 
+    src="https://via.placeholder.com/300" 
+    alt="Imagem do cachorro"
+    width="300"
+  >
+
+  <br><br>
+
+  <!-- Botão -->
+  <button onclick="gerarCao()">Gerar Cão</button>
+
+  <script>
+    function gerarCao() {
+      fetch('https://dog.ceo/api/breeds/image/random')
+        .then(response => response.json())
+        .then(data => {
+          // puxa a url da imagem
+          const imagem = data.message;
+
+          // altera o src da imagem
+          document.getElementById('dogImg').src = imagem;
+        })
+        .catch(error => {
+          console.error('Erro:', error);
+        });
+    }
+  </script>
+
+</body>
+</html>
